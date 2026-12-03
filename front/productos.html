@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de productos</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Gestión de productos</h1>
+        <a href="dashboard.html">Volver al panel</a>
+    </header>
+
+    <main>
+
+        <section>
+
+            <h2>Crear categoría</h2>
+
+            <form id="categoria-form">
+
+                <label for="categoria-nombre">Nombre:</label>
+                <input type="text" id="categoria-nombre" required>
+
+                <br><br>
+
+                <label for="categoria-descripcion">Descripción:</label>
+                <textarea id="categoria-descripcion"></textarea>
+
+                <br><br>
+
+                <button type="submit">Crear categoría</button>
+
+            </form>
+
+        </section>
+
+        <hr>
+
+        <section>
+
+            <h2>Crear producto</h2>
+
+            <form id="producto-form">
+
+                <label for="producto-nombre">Nombre:</label>
+                <input type="text" id="producto-nombre" required>
+
+                <br><br>
+
+                <label for="producto-descripcion">Descripción:</label>
+                <textarea id="producto-descripcion"></textarea>
+
+                <br><br>
+
+                <label for="producto-precio">Precio:</label>
+                <input type="number" id="producto-precio" min="0" step="0.01" required>
+
+                <br><br>
+
+                <label for="producto-categoria">Categoría:</label>
+                <select id="producto-categoria" required></select>
+
+                <br><br>
+
+                <button type="submit">Registrar producto</button>
+
+            </form>
+
+        </section>
+
+        <p id="message"></p>
+
+        <hr>
+
+        <section>
+
+            <h2>Categorías</h2>
+
+            <button id="reload-categories">Actualizar categorías</button>
+
+            <ul id="categorias-list"></ul>
+
+        </section>
+
+        <hr>
+
+        <section>
+
+            <h2>Productos registrados</h2>
+
+            <button id="reload-products">Actualizar productos</button>
+
+            <table border="1">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Precio</th>
+                        <th>Categoría</th>
+                        <th>Disponible</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productos-list"></tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/productos.js"></script>
+
+</body>
+
+</html>

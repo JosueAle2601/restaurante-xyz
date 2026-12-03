@@ -1,0 +1,79 @@
+### VARIABLES
+
+@baseUrl = http://localhost:8001
+@token = {{login.response.body.$.data.token}}
+
+
+### 1. ESTADO DEL SERVICIO
+
+GET {{baseUrl}}/
+Accept: application/json
+
+
+¿### 2. ESTADO DE LA BASE DE DATOS
+
+GET {{baseUrl}}/health
+Accept: application/json
+
+
+### 3. LOGIN ADMINISTRADOR
+
+# @name login
+
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+    "usuario": "admin",
+    "contrasena": "admin123"
+}
+
+
+### 4. CONSULTAR USUARIO AUTENTICADO
+
+GET {{baseUrl}}/api/v1/auth/me
+Accept: application/json
+Authorization: Bearer {{token}}
+
+
+### 5. VERIFICAR TOKEN
+
+GET {{baseUrl}}/api/v1/auth/verify
+Accept: application/json
+Authorization: Bearer {{token}}
+
+
+### 6. LOGIN INCORRECTO
+
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+    "usuario": "admin",
+    "contrasena": "incorrecta"
+}
+
+
+### 7. LOGIN EMPLEADO
+
+# @name loginEmpleado
+
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+    "usuario": "empleado",
+    "contrasena": "empleado123"
+}
+
+
+### 8. CERRAR SESION ADMINISTRADOR
+
+POST {{baseUrl}}/api/v1/auth/logout
+Authorization: Bearer {{token}}
+
+
+### 9. VERIFICAR TOKEN INVALIDADO
+
+GET {{baseUrl}}/api/v1/auth/verify
+Authorization: Bearer {{token}}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Restaurante - Login</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Sistema de Restaurante</h1>
+        <p>Plataforma de administración</p>
+    </header>
+
+    <main>
+
+        <h2>Iniciar sesión</h2>
+
+        <form id="login-form">
+
+            <div>
+                <label for="usuario">Usuario:</label>
+                <input type="text" id="usuario" required>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="contrasena">Contraseña:</label>
+                <input type="password" id="contrasena" required>
+            </div>
+
+            <br>
+
+            <button type="submit">Ingresar</button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+
+</body>
+
+</html>

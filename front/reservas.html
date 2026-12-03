@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de reservas</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Gestión de reservas</h1>
+        <a href="dashboard.html">Volver al panel</a>
+    </header>
+
+    <main>
+
+        <section>
+
+            <h2>Registrar reserva</h2>
+
+            <form id="reserva-form">
+
+                <label for="nombre">Nombre del cliente:</label>
+                <input type="text" id="nombre" required>
+
+                <br><br>
+
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" required>
+
+                <br><br>
+
+                <label for="personas">Cantidad de personas:</label>
+                <input type="number" id="personas" min="1" required>
+
+                <br><br>
+
+                <label for="fecha">Fecha:</label>
+                <input type="date" id="fecha" required>
+
+                <br><br>
+
+                <label for="hora">Hora:</label>
+                <input type="time" id="hora" required>
+
+                <br><br>
+
+                <label for="mesa">Mesa:</label>
+                <select id="mesa" required>
+                    <option value="">Seleccione una mesa</option>
+                </select>
+
+                <br><br>
+
+                <label for="observaciones">Observaciones:</label>
+                <textarea id="observaciones"></textarea>
+
+                <br><br>
+
+                <button type="submit">Registrar reserva</button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </section>
+
+        <hr>
+
+        <section>
+
+            <h2>Reservas registradas</h2>
+
+            <button id="reload-button">Actualizar</button>
+
+            <table border="1">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Teléfono</th>
+                        <th>Personas</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Mesa</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reservas-list"></tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/reservas.js"></script>
+
+</body>
+
+</html>

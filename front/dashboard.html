@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de administración</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Sistema de Restaurante</h1>
+
+        <p id="welcome"></p>
+
+        <button id="logout-button">
+            Cerrar sesión
+        </button>
+    </header>
+
+    <main>
+
+        <h2>Panel principal</h2>
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="reservas.html">Gestión de reservas</a>
+                </li>
+
+                <li>
+                    <a href="productos.html">Gestión de productos</a>
+                </li>
+
+                <li>
+                    <a href="pedidos.html">Gestión de pedidos</a>
+                </li>
+            </ul>
+        </nav>
+
+        <section>
+            <h3>Información del usuario</h3>
+
+            <p>Nombre: <span id="nombre"></span></p>
+            <p>Usuario: <span id="usuario"></span></p>
+            <p>Correo: <span id="correo"></span></p>
+            <p>Rol: <span id="rol"></span></p>
+        </section>
+
+        <p id="message"></p>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

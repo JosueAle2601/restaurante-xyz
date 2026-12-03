@@ -1,0 +1,124 @@
+### VARIABLES
+@baseUrl = http://localhost:8003
+@authUrl = http://localhost:8001
+@token = {{login.response.body.$.data.token}}
+
+
+### 1. LOGIN ADMINISTRADOR
+# @name login
+
+POST {{authUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+    "usuario": "admin",
+    "contrasena": "admin123"
+}
+
+
+### 2. ESTADO DEL SERVICIO
+
+GET {{baseUrl}}/
+
+
+### 3. CONSULTAR CATEGORÍAS
+
+GET {{baseUrl}}/api/v1/categorias
+Authorization: Bearer {{token}}
+
+
+### 4. CONSULTAR CATEGORÍA
+
+GET {{baseUrl}}/api/v1/categorias/1
+Authorization: Bearer {{token}}
+
+
+### 5. CREAR CATEGORÍA
+
+POST {{baseUrl}}/api/v1/categorias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "nombre": "Ensaladas",
+    "descripcion": "Ensaladas frescas"
+}
+
+
+### 6. ACTUALIZAR CATEGORÍA
+
+PUT {{baseUrl}}/api/v1/categorias/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "descripcion": "Entradas y acompañamientos"
+}
+
+
+### 7. ELIMINAR CATEGORÍA
+
+DELETE {{baseUrl}}/api/v1/categorias/5
+Authorization: Bearer {{token}}
+
+
+### 8. CONSULTAR PRODUCTOS
+
+GET {{baseUrl}}/api/v1/productos
+Authorization: Bearer {{token}}
+
+
+### 9. CONSULTAR PRODUCTO
+
+GET {{baseUrl}}/api/v1/productos/1
+Authorization: Bearer {{token}}
+
+
+### 10. CONSULTAR PRODUCTOS POR CATEGORÍA
+
+GET {{baseUrl}}/api/v1/productos/categoria/2
+Authorization: Bearer {{token}}
+
+
+### 11. CREAR PRODUCTO
+
+POST {{baseUrl}}/api/v1/productos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "nombre": "Jugo de naranja",
+    "descripcion": "Jugo natural",
+    "precio": 9000,
+    "disponible": true,
+    "categoria_id": 2
+}
+
+
+### 12. ACTUALIZAR PRODUCTO
+
+PUT {{baseUrl}}/api/v1/productos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "precio": 30000,
+    "disponible": true
+}
+
+
+### 13. DESACTIVAR PRODUCTO
+
+PUT {{baseUrl}}/api/v1/productos/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "disponible": false
+}
+
+
+### 14. ELIMINAR PRODUCTO
+
+DELETE {{baseUrl}}/api/v1/productos/4
+Authorization: Bearer {{token}}
