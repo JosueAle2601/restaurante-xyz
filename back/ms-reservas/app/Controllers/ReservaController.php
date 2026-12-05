@@ -154,7 +154,7 @@ class ReservaController
             'fecha' => $data['fecha'],
             'hora' => $data['hora'],
             'observaciones' => $data['observaciones'] ?? null,
-            'estado' => 'pendiente',
+            'estado' => $data['estado'],
             'mesa_id' => $mesa->id
         ]);
 

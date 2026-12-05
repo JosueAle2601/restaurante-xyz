@@ -262,6 +262,189 @@ class PedidoController
         }
     }
 
+
+	public function update(Request $request, Response $response, array $args): Response
+	{
+		$pedido = Pedido::with('detalles')->find($args['id']);
+
+		if (!$pedido) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'Pedido no encontrado'
+			], 404);
+		}
+
+		// Solo se pueden editar pedidos pendientes.
+		if ($pedido->estado !== 'pendiente') {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'Solo se pueden editar pedidos pendientes'
+			], 409);
+		}
+
+		$data = (array) $request->getParsedBody();
+
+		$required = ['mesa_id', 'fecha', 'hora', 'productos'];
+
+		foreach ($required as $field) {
+			if (!isset($data[$field]) || $data[$field] === '') {
+				return $this->json($response, [
+					'success' => false,
+					'message' => "El campo {$field} es obligatorio"
+				], 422);
+			}
+		}
+
+		if (!is_array($data['productos']) || count($data['productos']) === 0) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'El pedido debe contener al menos un producto'
+			], 422);
+		}
+
+		$fecha = \DateTime::createFromFormat('!Y-m-d', $data['fecha']);
+
+		if (!$fecha || $fecha->format('Y-m-d') !== $data['fecha']) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'Fecha inválida'
+			], 422);
+		}
+
+		$hora = \DateTime::createFromFormat('!H:i:s', $data['hora'])
+			?: \DateTime::createFromFormat('!H:i', $data['hora']);
+
+		if (!$hora) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'Hora inválida'
+			], 422);
+		}
+
+		$token = $request->getHeaderLine('Authorization');
+
+		try {
+			// Verificar mesa en el microservicio de reservas.
+			$mesa = $this->externalGet(
+				$_ENV['RESERVAS_SERVICE_URL'] ?? 'http://localhost:8002',
+				'api/v1/mesas/' . (int) $data['mesa_id'],
+				$token
+			);
+
+			if (
+			!is_array($mesa) ||
+				(
+					($mesa['estado'] ?? null) !== 'disponible' &&
+					(int) $pedido->mesa_id !== (int) $data['mesa_id']
+				)
+			) {
+				return $this->json($response, [
+					'success' => false,
+					'message' => 'La mesa no está disponible'
+				], 409);
+			}
+
+			$detalles = [];
+			$subtotal = 0;
+
+			// Consultar nuevamente los productos y sus precios.
+			foreach ($data['productos'] as $item) {
+				if (
+					!isset($item['producto_id'], $item['cantidad']) ||
+					!is_numeric($item['producto_id']) ||
+					!is_numeric($item['cantidad']) ||
+					(int) $item['cantidad'] < 1
+				) {
+					return $this->json($response, [
+						'success' => false,
+						'message' => 'Producto o cantidad inválida'
+					], 422);
+				}
+
+				$producto = $this->externalGet(
+					$_ENV['PRODUCTOS_SERVICE_URL'] ?? 'http://localhost:8003',
+					'api/v1/productos/' . (int) $item['producto_id'],
+					$token
+				);
+
+				if (
+					!is_array($producto) ||
+					empty($producto['disponible'])
+				) {
+					return $this->json($response, [
+						'success' => false,
+						'message' => 'Uno de los productos no está disponible'
+					], 409);
+				}
+
+				$cantidad = (int) $item['cantidad'];
+				$precio = (float) $producto['precio'];
+
+				$lineSubtotal = round($cantidad * $precio, 2);
+				$subtotal += $lineSubtotal;
+
+				$detalles[] = [
+					'producto_id' => $producto['id'],
+					'nombre_producto' => $producto['nombre'],
+					'cantidad' => $cantidad,
+					'precio_unitario' => $precio,
+					'subtotal' => $lineSubtotal
+				];
+			}
+
+			$subtotal = round($subtotal, 2);
+
+			// Actualizar pedido y reemplazar sus detalles
+			// dentro de una única transacción.
+			$pedidoActualizado = Capsule::connection()->transaction(
+				function () use ($pedido, $data, $hora, $detalles, $subtotal) {
+
+					$pedido->mesa_id = (int) $data['mesa_id'];
+					$pedido->fecha = $data['fecha'];
+					$pedido->hora = $hora->format('H:i:s');
+					$pedido->subtotal = $subtotal;
+					$pedido->total = $subtotal;
+
+					$pedido->save();
+
+					// Eliminar los detalles anteriores.
+					$pedido->detalles()->delete();
+
+					// Registrar los nuevos detalles.
+					foreach ($detalles as $detalle) {
+						$pedido->detalles()->create($detalle);
+					}
+
+					return $pedido->load('detalles');
+				}
+			);
+
+			return $this->json($response, [
+				'success' => true,
+				'message' => 'Pedido actualizado correctamente',
+				'data' => $pedidoActualizado
+			]);
+
+		} catch (GuzzleException $e) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'No fue posible comunicarse con los microservicios'
+			], 503);
+
+		} catch (\RuntimeException $e) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => $e->getMessage()
+			], 503);
+
+		} catch (\Throwable $e) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'No se pudo actualizar el pedido'
+			], 500);
+		}
+	}
+
     public function updateStatus(Request $request, Response $response, array $args): Response
     {
         $pedido = Pedido::find($args['id']);

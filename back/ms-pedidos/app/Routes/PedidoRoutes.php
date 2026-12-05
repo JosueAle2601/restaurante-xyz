@@ -26,6 +26,7 @@ return function (App $app) {
         $group->get('/pedidos', [$pedido, 'index']);
         $group->get('/pedidos/{id}', [$pedido, 'show']);
         $group->post('/pedidos', [$pedido, 'store']);
+		$group->put('/pedidos/{id}', [$pedido, 'update']);
         $group->patch('/pedidos/{id}/estado', [$pedido, 'updateStatus']);
         $group->delete('/pedidos/{id}', [$pedido, 'delete']);
 

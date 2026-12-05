@@ -95,6 +95,7 @@
 
                 <div class="actions">
                     <button type="submit">Registrar Pedido</button>
+					<button type="button" id="cancel-edit-order" hidden>Cancelar Edición</button>
                 </div>
 
             </form>
@@ -129,6 +130,40 @@
 			</table>
 		</div>
 
+	</section>
+
+	<section id="order-details-section">
+		<h2>Detalles del Pedido</h2>
+
+		<p id="details-placeholder">
+			Selecciona un pedido para consultar sus detalles.
+		</p>
+
+		<div id="details-content" hidden>
+			<p><strong>Pedido:</strong> <span id="detail-order-id"></span></p>
+			<p><strong>Mesa:</strong> <span id="detail-order-table"></span></p>
+			<p><strong>Fecha:</strong> <span id="detail-order-date"></span></p>
+			<p><strong>Hora:</strong> <span id="detail-order-time"></span></p>
+			<p><strong>Estado:</strong> <span id="detail-order-status"></span></p>
+
+			<div class="table-container">
+				<table>
+					<thead>
+						<tr>
+							<th>Producto</th>
+							<th>Cantidad</th>
+							<th>Precio unitario</th>
+							<th>Subtotal</th>
+						</tr>
+					</thead>
+					<tbody id="order-details-list"></tbody>
+				</table>
+			</div>
+
+			<h3>
+				Total: $<span id="detail-order-total">0.00</span>
+			</h3>
+		</div>
 	</section>
 
     </main>
