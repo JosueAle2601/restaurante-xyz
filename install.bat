@@ -1,4 +1,3 @@
-
 @echo off
 setlocal
 
@@ -11,7 +10,7 @@ echo ==========================================
 echo.
 
 
-REM 1. VERIFICAR PHP¿
+REM 1. VERIFICAR PHP
 
 echo [1/5] Verificando PHP...
 
@@ -42,7 +41,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-composer --version
+call composer --version
 
 
 REM 3. VERIFICAR PDO MYSQL
@@ -116,12 +115,14 @@ echo ------------------------------------------
 echo Configurando %1
 echo ------------------------------------------
 
-if not exist "%~1\composer.json" (
-    echo ERROR: No se encontro composer.json en %1
+set "SERVICE_DIR=%~dp0back\%~1"
+
+if not exist "%SERVICE_DIR%\composer.json" (
+    echo ERROR: No se encontro composer.json en %SERVICE_DIR%
     exit /b 1
 )
 
-pushd "%~1"
+pushd "%SERVICE_DIR%"
 
 REM Crear .env si no existe
 
@@ -140,7 +141,7 @@ if not exist ".env" (
 
 REM Instalar dependencias
 
-composer install
+call composer install
 
 if errorlevel 1 (
     echo ERROR instalando dependencias de %1
