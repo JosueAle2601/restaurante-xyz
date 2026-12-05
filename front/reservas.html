@@ -4,62 +4,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de reservas</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Gestión de Reservas</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
-<body>
+<body class="app">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <strong>Restaurante XYZ</strong>
+            <span>Panel de Administración</span>
+        </div>
+        <nav aria-label="Secciones">
+            <ul>
+                <li><a href="dashboard.html">Inicio</a></li>
+                <li><a href="reservas.html" aria-current="page">Reservas</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+            </ul>
+        </nav>
+    </aside>
 
     <header>
-        <h1>Gestión de reservas</h1>
-        <a href="dashboard.html">Volver al panel</a>
+        <h1>Gestión de Reservas</h1>
     </header>
 
     <main>
 
         <section>
 
-            <h2>Registrar reserva</h2>
+            <h2>Registrar Reserva</h2>
 
             <form id="reserva-form">
 
-                <label for="nombre">Nombre del cliente:</label>
-                <input type="text" id="nombre" required>
+                <div class="field">
+                    <label for="nombre">Nombre del Cliente:</label>
+                    <input type="text" id="nombre" required>
+                </div>
 
-                <br><br>
+                <div class="field">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" required>
+                </div>
 
-                <label for="telefono">Teléfono:</label>
-                <input type="tel" id="telefono" required>
+                <div class="field">
+                    <label for="personas">Cantidad de Personas:</label>
+                    <input type="number" id="personas" min="1" required>
+                </div>
 
-                <br><br>
+                <div class="field">
+                    <label for="fecha">Fecha:</label>
+                    <input type="date" id="fecha" required>
+                </div>
 
-                <label for="personas">Cantidad de personas:</label>
-                <input type="number" id="personas" min="1" required>
+                <div class="field">
+                    <label for="hora">Hora:</label>
+                    <input type="time" id="hora" required>
+                </div>
 
-                <br><br>
+                <div class="field">
+                    <label for="mesa">Mesa:</label>
+                    <select id="mesa" required>
+                        <option value="">Seleccione una mesa</option>
+                    </select>
+                </div>
 
-                <label for="fecha">Fecha:</label>
-                <input type="date" id="fecha" required>
+                <div class="field full">
+                    <label for="observaciones">Observaciones:</label>
+                    <textarea id="observaciones"></textarea>
+                </div>
 
-                <br><br>
-
-                <label for="hora">Hora:</label>
-                <input type="time" id="hora" required>
-
-                <br><br>
-
-                <label for="mesa">Mesa:</label>
-                <select id="mesa" required>
-                    <option value="">Seleccione una mesa</option>
-                </select>
-
-                <br><br>
-
-                <label for="observaciones">Observaciones:</label>
-                <textarea id="observaciones"></textarea>
-
-                <br><br>
-
-                <button type="submit">Registrar reserva</button>
+                <div class="actions">
+                    <button type="submit">Registrar Reserva</button>
+                </div>
 
             </form>
 
@@ -67,35 +88,35 @@
 
         </section>
 
-        <hr>
+        
+		<section>
 
-        <section>
+			<div class="section-head">
+				<h2>Reservas Registradas</h2>
+				<button id="reload-button">Actualizar</button>
+			</div>
 
-            <h2>Reservas registradas</h2>
+			<div class="table-container">
+				<table>
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Cliente</th>
+							<th>Teléfono</th>
+							<th>Personas</th>
+							<th>Fecha</th>
+							<th>Hora</th>
+							<th>Mesa</th>
+							<th>Estado</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
 
-            <button id="reload-button">Actualizar</button>
+					<tbody id="reservas-list"></tbody>
+				</table>
+			</div>
 
-            <table border="1">
-
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Cliente</th>
-                        <th>Teléfono</th>
-                        <th>Personas</th>
-                        <th>Fecha</th>
-                        <th>Hora</th>
-                        <th>Mesa</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-
-                <tbody id="reservas-list"></tbody>
-
-            </table>
-
-        </section>
+		</section>
 
     </main>
 

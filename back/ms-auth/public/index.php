@@ -13,7 +13,7 @@ $dotenv = Dotenv\Dotenv::createImmutable(
 $dotenv->safeLoad();
 
 // Configurar base de datos
-require __DIR__ . '/../app/Config/database.php';
+require __DIR__ . '/../app/Config/Database.php';
 
 // Crear aplicación
 $app = AppFactory::create();

@@ -4,43 +4,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de administración</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
-<body>
+<body class="app">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <strong>Restaurante XYZ</strong>
+            <span>Panel de Administración</span>
+        </div>
+        <nav aria-label="Secciones">
+            <ul>
+                <li><a href="dashboard.html" aria-current="page">Inicio</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+            </ul>
+        </nav>
+    </aside>
 
     <header>
-        <h1>Sistema de Restaurante</h1>
+        <h1>Inicio</h1>
 
         <p id="welcome"></p>
 
         <button id="logout-button">
-            Cerrar sesión
+            Cerrar Sesión
         </button>
     </header>
 
     <main>
 
-        <h2>Panel principal</h2>
+        <h2>Panel Principal</h2>
 
         <nav>
             <ul>
                 <li>
-                    <a href="reservas.html">Gestión de reservas</a>
+                    <a href="reservas.html">Gestión de Reservas</a>
                 </li>
 
                 <li>
-                    <a href="productos.html">Gestión de productos</a>
+                    <a href="productos.html">Gestión de Productos</a>
                 </li>
 
                 <li>
-                    <a href="pedidos.html">Gestión de pedidos</a>
+                    <a href="pedidos.html">Gestión de Pedidos</a>
                 </li>
             </ul>
         </nav>
 
-        <section>
-            <h3>Información del usuario</h3>
+        <section class="info">
+            <h3>Información del Usuario</h3>
 
             <p>Nombre: <span id="nombre"></span></p>
             <p>Usuario: <span id="usuario"></span></p>

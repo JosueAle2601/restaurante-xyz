@@ -95,6 +95,19 @@ class PedidoController
             }
         }
 
+		// Validar identificador de la mesa
+
+		if (
+			!isset($data['mesa_id']) ||
+			!ctype_digit((string) $data['mesa_id']) ||
+			(int) $data['mesa_id'] < 1
+		) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'El identificador de la mesa es inválido'
+			], 422);
+		}
+
         if (!is_array($data['productos']) || count($data['productos']) === 0) {
             return $this->json($response, [
                 'success' => false,
@@ -148,16 +161,17 @@ class PedidoController
             foreach ($data['productos'] as $item) {
 
                 if (
-                    !isset($item['producto_id'], $item['cantidad']) ||
-                    !is_numeric($item['producto_id']) ||
-                    !is_numeric($item['cantidad']) ||
-                    (int) $item['cantidad'] < 1
-                ) {
-                    return $this->json($response, [
-                        'success' => false,
-                        'message' => 'Producto o cantidad inválida'
-                    ], 422);
-                }
+					!isset($item['producto_id'], $item['cantidad']) ||
+					!ctype_digit((string) $item['producto_id']) ||
+					!ctype_digit((string) $item['cantidad']) ||
+					(int) $item['producto_id'] < 1 ||
+					(int) $item['cantidad'] < 1
+				) {
+					return $this->json($response, [
+						'success' => false,
+						'message' => 'Producto o cantidad inválida'
+					], 422);
+				}
 
                 $producto = $this->externalGet(
                     $_ENV['PRODUCTOS_SERVICE_URL'] ?? 'http://localhost:8003',

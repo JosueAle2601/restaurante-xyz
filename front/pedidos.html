@@ -4,71 +4,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de pedidos</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Gestión de Pedidos</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
-<body>
+<body class="app">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <strong>Restaurante XYZ</strong>
+            <span>Panel de Administración</span>
+        </div>
+        <nav aria-label="Secciones">
+            <ul>
+                <li><a href="dashboard.html">Inicio</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="pedidos.html" aria-current="page">Pedidos</a></li>
+            </ul>
+        </nav>
+    </aside>
 
     <header>
-        <h1>Gestión de pedidos</h1>
-        <a href="dashboard.html">Volver al panel</a>
+        <h1>Gestión de Pedidos</h1>
     </header>
 
     <main>
 
         <section>
 
-            <h2>Registrar pedido</h2>
+            <h2>Registrar Pedido</h2>
 
             <form id="pedido-form">
 
-                <label for="mesa">Mesa:</label>
+                <div class="field">
+                    <label for="mesa">Mesa:</label>
+                    <select id="mesa" required>
+                        <option value="">Seleccione una mesa</option>
+                    </select>
+                </div>
 
-                <select id="mesa" required>
-                    <option value="">Seleccione una mesa</option>
-                </select>
+                <div class="field">
+                    <label for="fecha">Fecha:</label>
+                    <input type="date" id="fecha" required>
+                </div>
 
-                <br><br>
+                <div class="field">
+                    <label for="hora">Hora:</label>
+                    <input type="time" id="hora" required>
+                </div>
 
-                <label for="fecha">Fecha:</label>
-                <input type="date" id="fecha" required>
+                <div class="split full">
 
-                <br><br>
+                    <div>
+                        <h3>Productos</h3>
 
-                <label for="hora">Hora:</label>
-                <input type="time" id="hora" required>
+                        <div class="field">
+                            <label for="producto">Producto:</label>
+                            <select id="producto">
+                                <option value="">Seleccione un producto</option>
+                            </select>
+                        </div>
 
-                <br><br>
+                        <div class="field">
+                            <label for="cantidad">Cantidad:</label>
+                            <input type="number" id="cantidad" min="1" value="1">
+                        </div>
 
-                <h3>Productos</h3>
+                        <button type="button" id="add-product">
+                            Agregar Producto
+                        </button>
+                    </div>
 
-                <label for="producto">Producto:</label>
+                    <div>
+                        <h3>Detalle del Pedido</h3>
 
-                <select id="producto">
-                    <option value="">Seleccione un producto</option>
-                </select>
+                        <ul id="detalle-list"></ul>
 
-                <br><br>
+                        <p>
+                            <strong>Total Estimado:</strong>
+                            $<span id="total">0.00</span>
+                        </p>
+                    </div>
 
-                <label for="cantidad">Cantidad:</label>
-                <input type="number" id="cantidad" min="1" value="1">
+                </div>
 
-                <br><br>
-
-                <button type="button" id="add-product">
-                    Agregar producto
-                </button>
-
-                <h3>Detalle del pedido</h3>
-
-                <ul id="detalle-list"></ul>
-
-                <p>
-                    <strong>Total estimado:</strong>
-                    $<span id="total">0.00</span>
-                </p>
-
-                <button type="submit">Registrar pedido</button>
+                <div class="actions">
+                    <button type="submit">Registrar Pedido</button>
+                </div>
 
             </form>
 
@@ -76,33 +103,33 @@
 
         </section>
 
-        <hr>
+        
+	<section>
 
-        <section>
+		<div class="section-head">
+			<h2>Pedidos Registrados</h2>
+			<button id="reload-orders">Actualizar Pedidos</button>
+		</div>
 
-            <h2>Pedidos registrados</h2>
+		<div class="table-container">
+			<table>
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Mesa</th>
+						<th>Fecha</th>
+						<th>Hora</th>
+						<th>Total</th>
+						<th>Estado</th>
+						<th>Acciones</th>
+					</tr>
+				</thead>
 
-            <button id="reload-orders">Actualizar pedidos</button>
+				<tbody id="pedidos-list"></tbody>
+			</table>
+		</div>
 
-            <table border="1">
-
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Mesa</th>
-                        <th>Fecha</th>
-                        <th>Hora</th>
-                        <th>Total</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-
-                <tbody id="pedidos-list"></tbody>
-
-            </table>
-
-        </section>
+	</section>
 
     </main>
 
