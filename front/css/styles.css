@@ -554,20 +554,55 @@ section ul:empty { display: none; }
 
 /* Listas con acción a la derecha */
 
-#detalle-list li, #categorias-list li {
+#detalle-list li {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: .75rem;
 }
 
+/* Contenedor de categorías */
 #categorias-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: .6rem;
 }
 
-#categorias-list > li { margin: 0; }
+/* Tarjetas */
+#categorias-list > li {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    min-height: 170px;
+    padding: .8rem;
+    margin: 0;
+    gap: 1rem;
+}
+
+/* Descripción */
+#categorias-list > li > span {
+    display: block;
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Acciones */
+#categorias-list .category-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: .6rem;
+    width: 100%;
+}
+
+/* Botones */
+#categorias-list .category-actions button {
+    margin: 0;
+    white-space: nowrap;
+}
 
 /* ==================================================
    8. ELEMENTOS ESPECÍFICOS DEL DASHBOARD
