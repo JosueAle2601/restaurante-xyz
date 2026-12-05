@@ -4,37 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Restaurante - Login</title>
+    <title>Restaurante XYZ - Login</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
-<body>
+<body class="login">
 
     <header>
-        <h1>Sistema de Restaurante</h1>
-        <p>Plataforma de administración</p>
+        <h1>Restaurante XYZ</h1>
+        <p>Plataforma de Administración</p>
     </header>
 
     <main>
 
-        <h2>Iniciar sesión</h2>
+        <h2>Iniciar Sesión</h2>
 
         <form id="login-form">
 
-            <div>
+            <div class="field">
                 <label for="usuario">Usuario:</label>
                 <input type="text" id="usuario" required>
             </div>
 
-            <br>
-
-            <div>
+            <div class="field">
                 <label for="contrasena">Contraseña:</label>
                 <input type="password" id="contrasena" required>
             </div>
 
-            <br>
-
-            <button type="submit">Ingresar</button>
+            <div class="actions">
+                <button type="submit">Ingresar</button>
+            </div>
 
         </form>
 

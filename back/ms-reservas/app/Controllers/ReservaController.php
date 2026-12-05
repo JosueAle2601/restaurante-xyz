@@ -88,12 +88,28 @@ class ReservaController
 
         $fecha = \DateTime::createFromFormat('!Y-m-d', $data['fecha']);
 
-        if (!$fecha || $fecha->format('Y-m-d') !== $data['fecha']) {
-            return $this->json($response, [
-                'success' => false,
-                'message' => 'La fecha debe tener formato YYYY-MM-DD'
-            ], 422);
-        }
+		if (!$fecha || $fecha->format('Y-m-d') !== $data['fecha']) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'La fecha debe tener formato YYYY-MM-DD'
+			], 422);
+		}
+
+		// VALIDAR FORMATO DE HORA
+		$hora = \DateTime::createFromFormat(
+			'!H:i:s',
+			$data['hora']
+		);
+
+		if (
+			!$hora ||
+			$hora->format('H:i:s') !== $data['hora']
+		) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'La hora debe tener formato HH:MM:SS'
+			], 422);
+		}
 
         $mesa = Mesa::find($data['mesa_id']);
 
@@ -150,58 +166,72 @@ class ReservaController
     }
 
     public function update(Request $request, Response $response, array $args): Response
-    {
-        $reserva = Reserva::find($args['id']);
+	{
+		$reserva = Reserva::find($args['id']);
 
-        if (!$reserva) {
-            return $this->json($response, [
-                'success' => false,
-                'message' => 'Reserva no encontrada'
-            ], 404);
-        }
+		if (!$reserva) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'Reserva no encontrada'
+			], 404);
+		}
 
-        $data = (array) $request->getParsedBody();
+		$data = (array) $request->getParsedBody();
 
-        if (isset($data['mesa_id'])) {
-            $mesa = Mesa::find($data['mesa_id']);
+		// Obtener los valores nuevos o conservar los actuales
+		$mesaId = $data['mesa_id'] ?? $reserva->mesa_id;
 
-            if (!$mesa) {
-                return $this->json($response, [
-                    'success' => false,
-                    'message' => 'Mesa no encontrada'
-                ], 404);
-            }
+		$cantidad = $data['cantidad_personas']
+			?? $reserva->cantidad_personas;
 
-            if (isset($data['cantidad_personas']) &&
-                (int) $data['cantidad_personas'] > $mesa->capacidad) {
-                return $this->json($response, [
-                    'success' => false,
-                    'message' => 'Capacidad insuficiente'
-                ], 422);
-            }
-        }
+		// Buscar y validar la mesa
+		$mesa = Mesa::find($mesaId);
 
-        $allowed = [
-            'nombre_cliente',
-            'telefono_cliente',
-            'cantidad_personas',
-            'fecha',
-            'hora',
-            'observaciones',
-            'estado',
-            'mesa_id'
-        ];
+		if (!$mesa) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'La mesa no existe'
+			], 404);
+		}
 
-        $reserva->fill(array_intersect_key($data, array_flip($allowed)));
+		// Validar cantidad de personas
+		if (!is_numeric($cantidad) || (int) $cantidad < 1) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'Cantidad de personas inválida'
+			], 422);
+		}
 
-        $reserva->save();
+		// Validar capacidad de la mesa
+		if ((int) $cantidad > $mesa->capacidad) {
+			return $this->json($response, [
+				'success' => false,
+				'message' => 'La capacidad de la mesa es insuficiente'
+			], 422);
+		}
 
-        return $this->json($response, [
-            'success' => true,
-            'message' => 'Reserva actualizada correctamente',
-            'data' => $reserva->load('mesa')
-        ]);
-    }
+		// Campos permitidos para actualizar
+		$allowed = [
+			'nombre_cliente',
+			'telefono_cliente',
+			'cantidad_personas',
+			'fecha',
+			'hora',
+			'observaciones',
+			'estado',
+			'mesa_id'
+		];
+
+		$reserva->fill(array_intersect_key($data, array_flip($allowed)));
+
+		$reserva->save();
+
+		return $this->json($response, [
+			'success' => true,
+			'message' => 'Reserva actualizada correctamente',
+			'data' => $reserva->load('mesa')
+		]);
+	}
 
     public function delete(Request $request, Response $response, array $args): Response
     {

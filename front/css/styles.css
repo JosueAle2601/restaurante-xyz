@@ -1,0 +1,918 @@
+:root {
+    --bg: #eef1ed;
+    --surface: #ffffff;
+    --surface-2: #f5f7f4;
+    --ink: #1b2420;
+    --muted: #5f6d66;
+    --line: #d8dfd9;
+    --brand: #1f4d3a;
+    --brand-hover: #163a2b;
+    --brand-ink: #ffffff;
+    --accent: #d99a1e;
+    --danger: #b3382c;
+    --ok: #247a4d;
+    --warn: #96660a;
+    --focus: #d99a1e;
+
+    --font-display: "Playfair Display", Georgia, serif;
+	--font-body: "DM Sans", "Segoe UI", sans-serif;
+
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 18px;
+    --shadow: 0 1px 2px rgb(20 40 30 / .06), 0 8px 24px rgb(20 40 30 / .07);
+}
+
+/* ==================================================
+   1. CONFIGURACIÓN GENERAL Y TEMA OSCURO
+   ================================================== */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #101612;
+        --surface: #18211b;
+        --surface-2: #1f2a23;
+        --ink: #e9efe9;
+        --muted: #9aaa9f;
+        --line: #2b3a31;
+        --brand: #3f8a66;
+        --brand-hover: #4fa077;
+        --brand-ink: #0c140f;
+        --accent: #e5aa3a;
+        --danger: #ee8174;
+        --ok: #62c58d;
+        --warn: #e5aa3a;
+        --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35);
+    }
+}
+
+/* Base */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 1rem/1.55 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    margin: 0;
+    letter-spacing: -.01em;
+}
+
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.45rem; margin-bottom: 1.25rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+
+p { margin: 0 0 .75rem; }
+hr { display: none; }
+
+a {
+    color: var(--brand);
+    text-underline-offset: 3px;
+}
+
+a:hover { color: var(--brand-hover); }
+
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* ==================================================
+   2. ESTRUCTURA PRINCIPAL Y NAVEGACIÓN
+   ================================================== */
+
+/* Encabezado de página */
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.25rem;
+    padding: 1.1rem clamp(1rem, 4vw, 2.5rem);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin-right: auto;
+}
+
+header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+header button {
+    padding: .45rem .95rem;
+    border-color: var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--brand);
+}
+
+header button:hover {
+    background: var(--surface-2);
+    color: var(--brand);
+}
+
+/* Estructura con panel lateral (class="app" en body) */
+
+body.app {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "side head" "side main";
+}
+
+body.app > .sidebar { grid-area: side; }
+body.app > header { grid-area: head; }
+body.app > main { grid-area: main; }
+
+/* Barra lateral */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    padding: 1.5rem 1rem;
+    background: var(--brand);
+    color: var(--brand-ink);
+}
+
+.sidebar-brand { padding: 0 .75rem; }
+
+.sidebar-brand strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.2;
+}
+
+.sidebar-brand span {
+    font-size: .85rem;
+    opacity: .8;
+}
+
+.sidebar ul {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem .75rem;
+    border-left: 4px solid transparent;
+    border-radius: var(--r-md);
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .15s;
+}
+
+.sidebar a:hover {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    color: inherit;
+}
+
+.sidebar a[aria-current="page"] {
+    background: color-mix(in srgb, currentColor 18%, transparent);
+    border-left-color: var(--accent);
+    font-weight: 700;
+}
+
+.sidebar a::before {
+    content: "";
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    background: currentColor;
+    -webkit-mask: var(--ico) center / contain no-repeat;
+    mask: var(--ico) center / contain no-repeat;
+}
+
+/* Iconos de navegación */
+
+.sidebar a[href^="dashboard"] {
+    --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8v10H3z'/%3E%3C/svg%3E");
+}
+
+.sidebar a[href^="reservas"] {
+    --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E");
+}
+
+.sidebar a[href^="productos"] {
+    --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8l8-5 8 5v8l-8 5-8-5zM4 8l8 5 8-5M12 13v8'/%3E%3C/svg%3E");
+}
+
+.sidebar a[href^="pedidos"] {
+    --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'/%3E%3C/svg%3E");
+}
+
+/* ==================================================
+   3. CONTENIDO PRINCIPAL Y SECCIONES
+   ================================================== */
+
+/* Contenido */
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2.5rem) 4rem;
+}
+
+main > h2 { font-size: 1.9rem; }
+
+section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    padding: clamp(1.1rem, 3vw, 2rem);
+    margin-bottom: 1.5rem;
+}
+
+/* Layouts de sección */
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 1.5rem;
+    align-items: start;
+    margin-bottom: 1.5rem;
+}
+
+.columns > section { margin-bottom: 0; }
+
+.columns.wide-right {
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 1.7fr);
+}
+
+@media (max-width: 1000px) {
+    .columns.wide-right { grid-template-columns: minmax(0, 1fr); }
+}
+
+.split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+}
+
+.split > div {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    align-items: flex-start;
+}
+
+.split h3 { margin: 0; }
+
+.split .field, .split ul { width: 100%; }
+
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+}
+
+.section-head h2 { margin: 0; }
+
+/* ==================================================
+   4. FORMULARIOS Y CAMPOS
+   ================================================== */
+
+/* Formularios (grid de campos) */
+
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 1.1rem 1.25rem;
+    align-items: start;
+}
+
+form br { display: none; }
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    min-width: 0;
+}
+
+label {
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.full, form > h3, .actions { grid-column: 1 / -1; }
+
+form > h3 {
+    margin: .5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: .5rem;
+}
+
+/* Campos de entrada */
+
+input, select, textarea {
+    width: 100%;
+    padding: .65rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    transition: border-color .15s, background .15s;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+input:hover, select:hover, textarea:hover {
+    border-color: var(--muted);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--brand);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent);
+}
+
+/* ==================================================
+   5. BOTONES Y ACCIONES
+   ================================================== */
+
+/* Botones principales */
+
+button {
+    align-self: flex-start;
+    padding: .65rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--r-sm);
+    background: var(--brand);
+    color: var(--brand-ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, transform .05s;
+}
+
+button:hover { background: var(--brand-hover); }
+button:active { transform: translateY(1px); }
+
+/* Botones dentro del encabezado */
+
+header button {
+    padding: .45rem .95rem;
+    border-color: var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--brand);
+}
+
+header button:hover {
+    background: var(--surface-2);
+    color: var(--brand);
+}
+
+/* Botones secundarios (acciones auxiliares) */
+
+#add-product,
+#reload-orders,
+#reload-categories,
+#reload-products,
+#reload-button {
+    background: transparent;
+    color: var(--brand);
+    border-color: var(--brand);
+}
+
+#add-product:hover,
+#reload-orders:hover,
+#reload-categories:hover,
+#reload-products:hover,
+#reload-button:hover {
+    background: var(--brand);
+    color: var(--brand-ink);
+}
+
+/* Botones dentro de tablas y listas */
+
+td button, li button {
+    padding: .3rem .7rem;
+    font-size: .85rem;
+    margin: .1rem .15rem .1rem 0;
+}
+
+.btn-danger, td button.danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+/* ==================================================
+   6. MENSAJES Y ETIQUETAS DE ESTADO
+   ================================================== */
+
+/* Mensajes */
+
+#message {
+    margin-top: 1.25rem;
+    padding: .75rem 1rem;
+    border-left: 4px solid var(--accent);
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+}
+
+#message:empty { display: none; }
+
+#message.error {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+#message.success {
+    border-color: var(--ok);
+    color: var(--ok);
+}
+
+/* Etiquetas de estado (opcional: <span class="badge ok">) */
+
+.badge {
+    display: inline-block;
+    padding: .15rem .65rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    background: var(--surface-2);
+    border: 1px solid currentColor;
+}
+
+.badge.ok { color: var(--ok); }
+.badge.warn { color: var(--warn); }
+.badge.danger { color: var(--danger); }
+
+/* ==================================================
+   7. TABLAS Y LISTAS
+   ================================================== */
+
+/* Tablas */
+
+table {
+    width: 100%;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: .93rem;
+}
+
+th, td {
+    padding: .75rem .9rem;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    position: sticky;
+    top: 0;
+    background: var(--surface-2);
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+thead th:first-child { border-top-left-radius: var(--r-md); }
+thead th:last-child { border-top-right-radius: var(--r-md); }
+
+tbody tr:hover { background: var(--surface-2); }
+tbody tr:last-child td { border-bottom: 0; }
+
+td:last-child { white-space: nowrap; }
+
+tbody:empty::after {
+    content: "Aún no hay registros";
+    display: block;
+    padding: 1.5rem .9rem;
+    color: var(--muted);
+}
+
+/* Listas */
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+section ul > li {
+    padding: .7rem .9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    margin-bottom: .5rem;
+}
+
+section ul:empty { display: none; }
+
+/* Listas con acción a la derecha */
+
+#detalle-list li, #categorias-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+}
+
+#categorias-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: .6rem;
+}
+
+#categorias-list > li { margin: 0; }
+
+/* ==================================================
+   8. ELEMENTOS ESPECÍFICOS DEL DASHBOARD
+   ================================================== */
+
+/* Tarjetas de acceso rápido (panel principal) */
+
+main nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+main nav li {
+    flex: 0 1 300px;
+    margin: 0;
+}
+
+main nav a {
+    display: block;
+    height: 100%;
+    padding: 1.4rem;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--accent);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: border-color .15s, transform .15s;
+}
+
+main nav a:hover {
+    border-left-color: var(--brand);
+    color: var(--brand);
+    transform: translateY(-2px);
+}
+
+/* Información de usuario en mosaicos */
+
+.info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.info > h3 {
+    flex: 0 0 100%;
+    margin: 0;
+    text-align: center;
+}
+
+.info > p {
+    flex: 0 1 230px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+.info > p span {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* Total del pedido */
+
+p:has(#total) {
+    margin: .25rem 0 0;
+    font-size: 1.1rem;
+}
+
+/* ==================================================
+   9. INICIO DE SESIÓN
+   ================================================== */
+
+/* Login (agregar class="login" al body) */
+
+body.login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+body.login header {
+    flex-direction: column;
+    justify-content: center;
+    background: none;
+    border: 0;
+    text-align: center;
+}
+
+body.login header h1 {
+    margin: 0;
+    font-size: 2.4rem;
+    color: var(--brand);
+}
+
+body.login main {
+    width: min(420px, 100%);
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--accent);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+}
+
+body.login h2 { font-size: 1.4rem; }
+body.login form { grid-template-columns: minmax(0, 1fr); }
+body.login button { width: 100%; }
+
+/* ==================================================
+   10. AJUSTES RESPONSIVOS Y ACCESIBILIDAD
+   ================================================== */
+
+/* Adaptación del panel lateral */
+
+@media (max-width: 860px) {
+    body.app {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "side" "head" "main";
+    }
+
+    .sidebar {
+        position: static;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        padding: .75rem 1rem;
+        overflow-x: auto;
+    }
+
+    .sidebar-brand {
+        padding: 0;
+        white-space: nowrap;
+    }
+
+    .sidebar-brand strong { font-size: 1.1rem; }
+    .sidebar-brand span { display: none; }
+    .sidebar ul { flex-direction: row; }
+
+    .sidebar a {
+        white-space: nowrap;
+        padding: .5rem .75rem;
+    }
+}
+
+/* Adaptación de tablas */
+
+@media (max-width: 800px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* Accesibilidad: movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+
+/* ==================================================
+   11. AJUSTES ESPECÍFICOS DE CAMPOS
+   ================================================== */
+
+#categoria-descripcion {
+    min-height: 212px;
+}
+
+/* ==================================================
+   12. TABLAS: DISTRIBUCIÓN Y RESPONSIVIDAD
+   ================================================== */
+
+/* Contenedor de las tablas */
+
+.table-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: var(--r-md);
+}
+
+/* Estructura de las tablas */
+
+.table-container table {
+    display: table;
+    width: 100%;
+    min-width: 850px;
+    table-layout: auto;
+}
+
+/* Celdas */
+
+.table-container th,
+.table-container td {
+    padding: .85rem .9rem;
+    vertical-align: middle;
+}
+
+/* Columna de acciones */
+
+.table-container td:last-child {
+    min-width: 290px;
+    white-space: normal;
+}
+
+/* Selectores dentro de las acciones */
+
+.table-container td:last-child select {
+    display: inline-block;
+    width: auto;
+    min-width: 135px;
+    max-width: 170px;
+    margin: .2rem;
+    vertical-align: middle;
+}
+
+/* Botones dentro de las acciones */
+
+.table-container td:last-child button {
+    display: inline-block;
+    white-space: nowrap;
+    margin: .2rem;
+    vertical-align: middle;
+}
+
+/* Evitar desbordamientos de las tarjetas */
+
+section,
+main {
+    min-width: 0;
+}
+
+/* Encabezados de las secciones */
+
+.section-head {
+    gap: 1rem;
+}
+
+.section-head h2 {
+    margin: 0;
+}
+
+/* ==================================================
+   13. UNIFICACIÓN TIPOGRÁFICA
+   ================================================== */
+
+body,
+input,
+select,
+textarea,
+button,
+table {
+    font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+.sidebar-brand strong {
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+/* ==================================================
+   14. AJUSTES RESPONSIVOS DE TABLAS
+   ================================================== */
+
+@media (max-width: 800px) {
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .table-container table {
+        display: table;
+        min-width: 850px;
+    }
+
+    .section-head {
+        align-items: flex-start;
+    }
+
+}
+
+/* ==================================================
+   15. UNIFICACIÓN DE TIPOGRAFÍA DE LOS TÍTULOS
+   ================================================== */
+
+/* Todos los títulos */
+
+h1,
+h2,
+h3,
+.sidebar-brand strong {
+    font-family: "Playfair Display", Georgia, serif !important;
+    font-weight: 700 !important;
+}
+
+/* Título del restaurante en la barra lateral */
+
+.sidebar-brand strong {
+    font-size: 1.4rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Subtítulo de la barra lateral */
+
+.sidebar-brand span {
+    font-family: "DM Sans", sans-serif;
+    font-weight: 400;
+}
+
+/* Los demás textos conservan DM Sans */
+
+body,
+p,
+label,
+input,
+select,
+textarea,
+button,
+table,
+a {
+    font-family: "DM Sans", sans-serif;
+}

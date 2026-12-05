@@ -3,7 +3,7 @@
 use Illuminate\Database\Capsule\Manager as Capsule;
 
 // Cargar variables del archivo .env
-$dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__));
+$dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__, 2));
 $dotenv->safeLoad();
 
 // Crear conexión
